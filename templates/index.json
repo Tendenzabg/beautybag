@@ -16,8 +16,7 @@
           "type": "_slide",
           "settings": {
             "media_type_1": "image",
-            "image_1": "shopify://shop_images/beautybag-hero-nero.jpg",
-            "image_mobile": "shopify://shop_images/m_banner_no_logo_u.jpg",
+            "image_1": "shopify://shop_images/Logo_lussissimi.jpg",
             "content_direction": "column",
             "vertical_on_mobile": true,
             "horizontal_alignment": "flex-start",
@@ -62,6 +61,7 @@
         },
         "slide_bianco": {
           "type": "_slide",
+          "disabled": true,
           "settings": {
             "media_type_1": "image",
             "image_1": "shopify://shop_images/beautybag-hero-bianco.jpg",
