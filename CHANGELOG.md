@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.41 — 2026-11-30
+- `layout/theme.liquid`: aggiunto subito dopo `<head>` il codice di Google per il contenitore GTM-MMD7WV9T, copiato dalle istruzioni di installazione di Google Tag Manager (piattaforma Shopify).
+- Non copre le pagine del checkout (non usano `theme.liquid`) né `layout/password.liquid`.
+- Theme Check non disponibile: nessun controllo automatico eseguito.
+
 ## v1.40 — 2026-11-30
 - Salvataggio completo dello stato attuale: file del tema invariati rispetto a v1.39 (tema live).
 - Aggiunta `docs/backup-v1.40/`: copia delle politiche del negozio (BG e EN) e delle traduzioni EN del tema, comprese quelle aggiornate dopo la pubblicazione di v1.39. È una copia di riferimento: modificare questi file non cambia il negozio.
