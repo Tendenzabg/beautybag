@@ -540,7 +540,7 @@
                     "t": {
                       "type": "text",
                       "settings": {
-                        "text": "<p><strong>Бърза доставка 24/48ч.</strong><br>До адрес, офис или автомат с Еконт, Спиди & Pigeon</p>",
+                        "text": "<p><strong>Доставка за 1–3 работни дни</strong><br>До адрес, офис или автомат с Еконт, Спиди и Pigeon</p>",
                         "width": "fit-content",
                         "max_width": "normal",
                         "alignment": "left",
@@ -782,7 +782,7 @@
                     "t": {
                       "type": "text",
                       "settings": {
-                        "text": "<p>Доставяме бързо за 24/48 часа на територията на цяла България. Можете да изберете доставка до личен адрес, офис на Еконт/Спиди или Pigeon. Всички пратки се изпращат с включена опция \"Преглед преди плащане\". Плащате с наложен платеж (в брой или с карта) едва след като прегледате пратката.</p>",
+                        "text": "<p>Доставяме за 1–3 работни дни на територията на цяла България (за поръчки, направени до 15:00 ч. в работен ден). Можете да изберете доставка до личен адрес, офис/автомат на Еконт и Спиди или с Pigeon. Всички пратки се изпращат с включена опция \"Преглед преди плащане\". Плащате с наложен платеж (в брой или с карта) едва след като прегледате пратката.</p>",
                         "width": "fit-content",
                         "max_width": "normal",
                         "alignment": "left",
@@ -821,7 +821,7 @@
                     "t": {
                       "type": "custom-liquid",
                       "settings": {
-                        "custom_liquid": "{%- assign bb_ob = product.metafields.custom.original_brand.value -%}{%- assign bb_om = product.metafields.custom.original_model.value -%}<p>{%- if bb_ob != blank or bb_om != blank -%}{%- if request.locale.iso_code == 'en' -%}Trademarks and names belong to their lawful owners. They are mentioned solely to indicate the olfactory inspiration and fragrance pyramid of the product in accordance with Directive 2006/114/EC.{%- else -%}Търговските марки и имена принадлежат на техните законни собственици. Те са споменати единствено с цел да посочат олфактивното вдъхновение и ароматната пирамида на продукта съгласно Директива 2006/114/ЕО.{%- endif -%}{%- else -%}{%- if request.locale.iso_code == 'en' -%}All trademarks mentioned belong to their lawful owners and are used for informational purposes only in accordance with Directive 2006/114/EC.{%- else -%}Всички споменати търговски марки принадлежат на техните законни собственици и се използват единствено с информационна цел съгласно Директива 2006/114/ЕО.{%- endif -%}{%- endif -%}{%- if request.locale.iso_code == 'en' -%}BeautyBag has no direct commercial relationship with the brands mentioned.{%- else -%} BeautyBag няма пряка търговска връзка с посочените марки.{%- endif -%}</p>"
+                        "custom_liquid": "{%- assign bb_ob = product.metafields.custom.original_brand.value -%}{%- assign bb_om = product.metafields.custom.original_model.value -%}<p>{%- if bb_ob != blank or bb_om != blank -%}{%- if request.locale.iso_code == 'en' -%}Trademarks and names belong to their lawful owners. They are mentioned solely to indicate the olfactory inspiration and fragrance pyramid of the product in accordance with Directive 2006/114/EC.{%- else -%}Търговските марки и имена принадлежат на техните законни собственици. Те са споменати единствено с цел да посочат олфактивното вдъхновение и ароматната пирамида на продукта съгласно Директива 2006/114/ЕО.{%- endif -%}{%- else -%}{%- if request.locale.iso_code == 'en' -%}All trademarks mentioned belong to their lawful owners and are used for informational purposes only in accordance with Directive 2006/114/EC.{%- else -%}Всички споменати търговски марки принадлежат на техните законни собственици и се използват единствено с информационна цел съгласно Директива 2006/114/ЕО.{%- endif -%}{%- endif -%}{%- if request.locale.iso_code == 'en' -%}Lussissimi has no direct commercial relationship with the brands mentioned.{%- else -%} Lussissimi няма пряка търговска връзка с посочените марки.{%- endif -%}</p>"
                       },
                       "blocks": {}
                     }

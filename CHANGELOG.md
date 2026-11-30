@@ -1,5 +1,12 @@
 # Changelog
 
+## v1.39 — 2026-11-30
+- Rinomina in «Lussissimi» nei testi del tema: email del footer (info@lussissimi.com), testo della storia in home, nota sui marchi in `templates/product.json`.
+- Consegna allineata alle regole di spedizione: 1–3 giorni lavorativi (al posto di 24/48 ore), corrieri Econt, Speedy e Pigeon in barra annunci, footer, home (FAQ e riquadro) e schede prodotto (`product.json`, `product.cosmetics.json`).
+- Fuori dal repo (admin Shopify): Pigeon aggiunto nelle regole di spedizione, nei Termini (3.3 e 4.1) e nella politica di reso (4.2), con traduzioni EN.
+- Base: ultimo commit Shopify sul branch del tema live (e9904d6), modifiche dell'editor conservate.
+- Theme Check non disponibile: nessun controllo automatico eseguito.
+
 ## v1.38 — 2026-11-18
 - Nuovo template prodotto `templates/product.cosmetics.json` (suffisso `cosmetics`) per creme, prodotti viso e capelli: copia di `product.json` con queste differenze. Il blocco «30% Чиста френска есенция» diventa «Грижа с активни съставки / Професионални формули за лице и коса» (icona `leaf`); la descrizione introduttiva diventa «Италианска козметика от Chogan Group S.p.A.» (BG/EN nel Liquid, niente «Италиански парфюм»); tolti dall'accordion la riga «Олфактивна пирамида» e la «Правна забележка» sui marchi; riscritto il testo «Гаранция за италианско качество» (non parla più di parfumi).
 - `templates/product.json` invariato: i profumi mantengono il blocco 30% essenza.
