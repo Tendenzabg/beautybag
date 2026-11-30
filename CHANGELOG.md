@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.40 — 2026-11-30
+- Salvataggio completo dello stato attuale: file del tema invariati rispetto a v1.39 (tema live).
+- Aggiunta `docs/backup-v1.40/`: copia delle politiche del negozio (BG e EN) e delle traduzioni EN del tema, comprese quelle aggiornate dopo la pubblicazione di v1.39. È una copia di riferimento: modificare questi file non cambia il negozio.
+- Non inclusi: prodotti e relative traduzioni, collezioni, menu, impostazioni di checkout e app.
+- Theme Check non disponibile: nessun controllo automatico eseguito.
+
 ## v1.39 — 2026-11-30
 - Rinomina in «Lussissimi» nei testi del tema: email del footer (info@lussissimi.com), testo della storia in home, nota sui marchi in `templates/product.json`.
 - Consegna allineata alle regole di spedizione: 1–3 giorni lavorativi (al posto di 24/48 ore), corrieri Econt, Speedy e Pigeon in barra annunci, footer, home (FAQ e riquadro) e schede prodotto (`product.json`, `product.cosmetics.json`).
