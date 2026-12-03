@@ -1,5 +1,13 @@
 # Changelog
 
+## v1.42 — 2026-12-03
+- Base: tema live `beautybag/claude/theme-v1.38` (commit v1.41, con il tag Google GTM-MMD7WV9T del 30/11, conservato).
+- Design system LUSSISSIMI: palette bordò #861734, nero #000000, bianco; grigio chiarissimo #F2F2F2 per bordi/linee (non nel design system).
+- Pulsanti primari bordò pieni, senza sfumatura; pulsanti dell'hero e CTA della home bordò pieni con testo bianco; icone bordò.
+- Font: Playfair Display ovunque (corpo/sottotitoli 400, titoli/accenti 700); glifi cirillici da Shopify Files (`snippets/brand-fonts-cyrillic.liquid`, caricato in theme.liquid e password.liquid).
+- Footer mobile: scritta «Lussissimi» a 48 px su telefono, non esce più dallo schermo.
+- Controlli: JSON di template/sezioni/config validi; GTM presente in layout/theme.liquid. Theme Check non disponibile; tema non ancora visto installato su Shopify.
+
 ## v1.41 — 2026-11-30
 - `layout/theme.liquid`: aggiunto subito dopo `<head>` il codice di Google per il contenitore GTM-MMD7WV9T, copiato dalle istruzioni di installazione di Google Tag Manager (piattaforma Shopify).
 - Non copre le pagine del checkout (non usano `theme.liquid`) né `layout/password.liquid`.
