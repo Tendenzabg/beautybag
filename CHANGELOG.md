@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.43 — 2026-12-05
+- Soglia spedizione gratuita da 70 € a 50 €: barra annunci (`sections/header-group.json`), blocco «Безплатна доставка за поръчки над 50€» in `templates/product.json` e `templates/product.cosmetics.json`, barra di avanzamento del carrello (`config/settings_data.json` → `free_shipping_threshold: 50`).
+- Traduzioni EN dei testi corrispondenti ri-registrate sul tema live; la tariffa di spedizione «Стандартна» va impostata a 50 € in Impostazioni → Spedizioni.
+- Theme Check non disponibile: nessun controllo automatico eseguito.
+
 ## v1.42 — 2026-12-03
 - Base: tema live `beautybag/claude/theme-v1.38` (commit v1.41, con il tag Google GTM-MMD7WV9T del 30/11, conservato).
 - Design system LUSSISSIMI: palette bordò #861734, nero #000000, bianco; grigio chiarissimo #F2F2F2 per bordi/linee (non nel design system).

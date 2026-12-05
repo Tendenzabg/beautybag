@@ -32,7 +32,7 @@
           "type": "_announcement",
           "name": "t:names.announcement",
           "settings": {
-            "text": "📦 Безплатна доставка за поръчки над 70 евро.",
+            "text": "📦 Безплатна доставка за поръчки над 50 евро.",
             "link": "",
             "font": "var(--font-subheading--family)",
             "font_size": "0.75rem",

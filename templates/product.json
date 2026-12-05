@@ -621,7 +621,7 @@
                     "t": {
                       "type": "text",
                       "settings": {
-                        "text": "<p><strong>Безплатна доставка за поръчки над 70€</strong><br/>Плащане при получаване</p>",
+                        "text": "<p><strong>Безплатна доставка за поръчки над 50€</strong><br/>Плащане при получаване</p>",
                         "width": "fit-content",
                         "max_width": "normal",
                         "alignment": "left",
