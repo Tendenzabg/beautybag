@@ -1,5 +1,9 @@
 # Changelog
 
+## v1.44 — 2026-12-05
+- Header trasparente sulla home: etichette del menu, icone ricerca/account/carrello e selettore lingua BIANCHI sopra l'hero (`sections/header-group.json` → `text_color_transparent_home: #FFFFFF`); quando l'header diventa sticky con sfondo bianco tornano neri (comportamento nativo Horizon).
+- Verificato su copia PROVA (213188936025), desktop e mobile. Theme Check non disponibile.
+
 ## v1.43 — 2026-12-05
 - Soglia spedizione gratuita da 70 € a 50 €: barra annunci (`sections/header-group.json`), blocco «Безплатна доставка за поръчки над 50€» in `templates/product.json` e `templates/product.cosmetics.json`, barra di avanzamento del carrello (`config/settings_data.json` → `free_shipping_threshold: 50`).
 - Traduzioni EN dei testi corrispondenti ri-registrate sul tema live; la tariffa di spedizione «Стандартна» va impostata a 50 € in Impostazioni → Spedizioni.
