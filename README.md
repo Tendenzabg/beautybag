@@ -1,4 +1,4 @@
-# BeautyBag Bulgaria — tema Shopify (beautybag.bg)
+# Lussissimi Bulgaria — tema Shopify (lussissimi.com)
 
 Tema **Horizon** personalizzato: palette "Premium Botanical & French Luxury", titoli Prata, testo Inter.
 
