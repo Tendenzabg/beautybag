@@ -1,5 +1,9 @@
 # Changelog
 
+## v1.46 — 2026-12-16
+- Icona ☰ del menu mobile sempre NERA, anche sopra l'hero della home con header trasparente (`snippets/header-drawer.liquid`, `.menu-drawer-container .header__icon--summary { color: #000000 }`). Le altre icone dell'header restano bianche sopra l'hero.
+- Theme Check non disponibile.
+
 ## v1.45 — 2026-12-16
 - Menu principale: etichette di secondo livello (tendina desktop, es. «Мъжки парфюми», «Дамски парфюми») e voci del menu mobile NERE invece di grigio chiaro #F2F2F2 (`sections/header-group.json` → blocco `header-menu`, `text_color` da `color2` a `foreground`).
 - Theme Check non disponibile.
