@@ -1,5 +1,9 @@
 # Changelog
 
+## v1.45 — 2026-12-16
+- Menu principale: etichette di secondo livello (tendina desktop, es. «Мъжки парфюми», «Дамски парфюми») e voci del menu mobile NERE invece di grigio chiaro #F2F2F2 (`sections/header-group.json` → blocco `header-menu`, `text_color` da `color2` a `foreground`).
+- Theme Check non disponibile.
+
 ## v1.44 — 2026-12-05
 - Header trasparente sulla home: etichette del menu, icone ricerca/account/carrello e selettore lingua BIANCHI sopra l'hero (`sections/header-group.json` → `text_color_transparent_home: #FFFFFF`); quando l'header diventa sticky con sfondo bianco tornano neri (comportamento nativo Horizon).
 - Verificato su copia PROVA (213188936025), desktop e mobile. Theme Check non disponibile.
