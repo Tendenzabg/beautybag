@@ -129,7 +129,8 @@
         "autoplay_speed": 6,
         "padding-block-start": 0,
         "padding-block-end": 0
-      }
+      },
+      "disabled": true
     },
     "intro_bb": {
       "type": "section",
@@ -284,10 +285,10 @@
         "section_height": "",
         "section_height_custom": 50,
         "background_media": "none",
-        "background_color": "{{ settings.color_palette.color2 }}",
+        "background_color": "{{ settings.color_palette.background }}",
         "video_position": "cover",
         "background_image_position": "cover",
-        "toggle_overlay": true,
+        "toggle_overlay": false,
         "overlay_color": "#86173445",
         "overlay_style": "gradient",
         "gradient_direction": "to top",
@@ -1288,7 +1289,8 @@
         "border_radius": 0,
         "padding-block-start": 40,
         "padding-block-end": 56
-      }
+      },
+      "disabled": true
     },
     "best_bb": {
       "type": "product-list",
@@ -1578,13 +1580,13 @@
         "section_height": "",
         "section_height_custom": 50,
         "background_media": "none",
-        "background_color": "{{ settings.color_palette.color1 }}",
+        "background_color": "{{ settings.color_palette.foreground }}",
         "video_position": "cover",
         "background_image_position": "cover",
         "toggle_overlay": true,
         "overlay_color": "#861734cc",
         "overlay_style": "gradient",
-        "gradient_direction": "to bottom",
+        "gradient_direction": "to top",
         "border": "none",
         "border_width": 1,
         "border_opacity": 100,
@@ -1592,7 +1594,8 @@
         "border_radius": 0,
         "padding-block-start": 72,
         "padding-block-end": 72
-      }
+      },
+      "disabled": true
     },
     "faq_bb": {
       "type": "section",
@@ -1798,16 +1801,228 @@
         "border_radius": 0,
         "padding-block-start": 56,
         "padding-block-end": 56
+      },
+      "disabled": true
+    },
+    "lussissimi_categories": {
+      "type": "lussissimi-categories",
+      "blocks": {
+        "c_women": {
+          "type": "category",
+          "settings": {
+            "collection": "damski-parfyumi",
+            "image": "shopify://shop_images/lussissimi-damski-parfyumi.jpg",
+            "title": ""
+          }
+        },
+        "c_men": {
+          "type": "category",
+          "settings": {
+            "collection": "mazhki-parfyumi",
+            "image": "shopify://shop_images/lussissimi-mazhki-parfyumi.jpg",
+            "title": ""
+          }
+        },
+        "c_unisex": {
+          "type": "category",
+          "settings": {
+            "collection": "uniseks-i-luks",
+            "image": "shopify://shop_images/lussissimi-uniseks-i-luks.jpg",
+            "title": ""
+          }
+        },
+        "c_beauty": {
+          "type": "category",
+          "settings": {
+            "collection": "beauty-zone",
+            "image": "shopify://shop_images/lussissimi-beauty-zone.jpg",
+            "title": ""
+          }
+        },
+        "c_face": {
+          "type": "category",
+          "settings": {
+            "collection": "grija-za-liceto",
+            "image": "shopify://shop_images/lussissimi-grizha-za-liceto.jpg",
+            "title": ""
+          }
+        },
+        "c_kids": {
+          "type": "category",
+          "settings": {
+            "collection": "detski-parfyumi",
+            "image": "shopify://shop_images/lussissimi-detski-parfyumi.jpg",
+            "title": ""
+          }
+        }
+      },
+      "block_order": [
+        "c_women",
+        "c_men",
+        "c_unisex",
+        "c_beauty",
+        "c_face",
+        "c_kids"
+      ],
+      "settings": {
+        "heading": "Избери своя стил",
+        "color_mode": "dark"
+      }
+    },
+    "lussissimi_banners": {
+      "type": "lussissimi-banners",
+      "blocks": {
+        "b_damska": {
+          "type": "banner",
+          "settings": {
+            "image_desktop": "shopify://shop_images/lussissimi-banner-damska-selekciya-desktop.jpg",
+            "image_mobile": "shopify://shop_images/lussissimi-banner-damska-selekciya-mobile.jpg",
+            "link": "shopify://collections/damski-parfyumi",
+            "alt": "Дамска селекция: Olfazeta Luxury Extrait de Parfum"
+          }
+        },
+        "b_collagen": {
+          "type": "banner",
+          "settings": {
+            "image_desktop": "shopify://shop_images/lussissimi-banner-collagen-pro-desktop.jpg",
+            "image_mobile": "shopify://shop_images/lussissimi-banner-collagen-pro-mobile.jpg",
+            "link": "shopify://collections/grija-za-liceto",
+            "alt": "Peptilux Collagen Pro, нощен крем за лице против бръчки"
+          }
+        },
+        "b_moniamori": {
+          "type": "banner",
+          "settings": {
+            "image_desktop": "shopify://shop_images/lussissimi-banner-moniamori-desktop.jpg",
+            "link": "shopify://collections/beauty-zone",
+            "alt": "Moniamori Light & Go, хайлайтър стик. Изтънченост във всеки детайл"
+          }
+        },
+        "b_aurodhea": {
+          "type": "banner",
+          "settings": {
+            "image_desktop": "shopify://shop_images/lussissimi-banner-aurodhea-desktop.jpg",
+            "image_mobile": "shopify://shop_images/lussissimi-banner-aurodhea-mobile.jpg",
+            "link": "shopify://collections/grija-za-liceto",
+            "alt": "Aurodhea, възстановяващ крем за лице с охлювен секрет"
+          }
+        },
+        "b_luxury": {
+          "type": "banner",
+          "settings": {
+            "image_desktop": "shopify://shop_images/lussissimi-banner-olfazeta-luxury-desktop.jpg",
+            "image_mobile": "shopify://shop_images/lussissimi-banner-olfazeta-luxury-mobile.jpg",
+            "link": "shopify://collections/uniseks-i-luks",
+            "alt": "Olfazeta Luxury: по-дръзък от всякога"
+          }
+        },
+        "b_olfazeta": {
+          "type": "banner",
+          "settings": {
+            "image_desktop": "shopify://shop_images/lussissimi-banner-olfazeta-desktop.jpg",
+            "image_mobile": "shopify://shop_images/lussissimi-banner-olfazeta-mobile.jpg",
+            "link": "shopify://collections/aromati",
+            "alt": "Olfazeta Extrait de Parfum, 70 ml"
+          }
+        }
+      },
+      "block_order": [
+        "b_damska",
+        "b_collagen",
+        "b_moniamori",
+        "b_aurodhea",
+        "b_luxury",
+        "b_olfazeta"
+      ],
+      "settings": {
+        "label": "Банери",
+        "autoplay": true,
+        "interval": 6
+      }
+    },
+    "lussissimi_story": {
+      "type": "lussissimi-story",
+      "settings": {
+        "image": "shopify://shop_images/lussissimi-story-rim.jpg",
+        "heading": "Италианско майсторство среща френския лукс",
+        "text": "<p>В Lussissimi вярваме, че луксозният парфюм не трябва да бъде недостижим. Нашите парфюми са създадени в Италия от Chogan Group S.p.A., използващи натурални френски есенции от световната столица на парфюмерията – Грас.</p><p>Благодарение на високата концентрация от 30% Extrait de Parfum, вие получавате интензивен, дълготраен и завладяващ аромат.</p>",
+        "button_label": "Разгледай ароматите",
+        "button_link": "shopify://collections/aromati"
+      }
+    },
+    "lussissimi_faq": {
+      "type": "lussissimi-faq",
+      "blocks": {
+        "q_extrait": {
+          "type": "question",
+          "settings": {
+            "question": "Каква е разликата между Eau de Parfum и Extrait de Parfum?",
+            "answer": "<p>Масовите парфюми съдържат между 10% и 15% есенция (Eau de Parfum). Нашите парфюми са Extrait de Parfum с цели 30% чиста есенция, което гарантира изключителна дълготрайност и интензивност.</p>"
+          }
+        },
+        "q_lasting": {
+          "type": "question",
+          "settings": {
+            "question": "Колко дълго се усеща ароматът?",
+            "answer": "<p>Парфюмите са Extrait de Parfum с 30% есенция от Грас, затова ароматът се усеща над 12 часа.</p>"
+          }
+        },
+        "q_origin": {
+          "type": "question",
+          "settings": {
+            "question": "Къде са произведени парфюмите?",
+            "answer": "<p>В Италия, от Chogan Group S.p.A. Есенциите идват от Грас, Франция, световната столица на парфюмерията.</p>"
+          }
+        },
+        "q_payment": {
+          "type": "question",
+          "settings": {
+            "question": "Как мога да платя поръчката си?",
+            "answer": "<p>Плащането се извършва с Наложен платеж (в брой или с карта) на куриера при получаване на пратката.</p>"
+          }
+        },
+        "q_delivery": {
+          "type": "question",
+          "settings": {
+            "question": "Какви са опциите за доставка?",
+            "answer": "<p>Доставяме за 1–3 работни дни (за поръчки, направени до 15:00 ч. в работен ден) до личен адрес или офис/автомат с Еконт, Спиди и Pigeon (вкл. Pigeon до адрес и 24/7 автомати). Всички пратки са с опция \"Преглед преди плащане\".</p>"
+          }
+        },
+        "q_free": {
+          "type": "question",
+          "settings": {
+            "question": "Има ли безплатна доставка?",
+            "answer": "<p>Да. Доставката е безплатна за поръчки над 50 евро.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "q_extrait",
+        "q_lasting",
+        "q_origin",
+        "q_payment",
+        "q_delivery",
+        "q_free"
+      ],
+      "settings": {
+        "heading": "Често задавани въпроси",
+        "contact": "<p>Не намирате отговор? Обадете се на <a href=\"tel:+359895644308\">+359 895 644 308</a> или пишете на <a href=\"mailto:info@lussissimi.com\">info@lussissimi.com</a>.</p>",
+        "button_label": "Свържете се с нас",
+        "button_link": "shopify://pages/contact"
       }
     }
   },
   "order": [
+    "lussissimi_banners",
     "hero_bb",
     "intro_bb",
     "trust_bb",
     "collections_bb",
+    "lussissimi_categories",
     "best_bb",
     "story_bb",
-    "faq_bb"
+    "lussissimi_story",
+    "faq_bb",
+    "lussissimi_faq"
   ]
 }

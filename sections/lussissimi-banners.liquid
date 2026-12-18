@@ -1,0 +1,398 @@
+{%- comment -%}
+  Lussissimi: full-width banner carousel (December 2026).
+  Each banner has a desktop image, an optional mobile image and a link.
+  Banners carry their own text, so the whole slide is the link.
+  Thin arrows sit on the image (desktop), thin lines sit under it.
+{%- endcomment -%}
+
+{%- liquid
+  assign first = section.blocks.first
+  assign ar_desktop = first.settings.image_desktop.aspect_ratio | default: 1.7778
+  assign first_mobile = first.settings.image_mobile | default: first.settings.image_desktop
+  assign ar_mobile = first_mobile.aspect_ratio | default: 1
+-%}
+
+<div
+  class="lsx-banners"
+  data-lsx-banners
+  data-autoplay="{{ section.settings.autoplay }}"
+  data-interval="{{ section.settings.interval | times: 1000 }}"
+  style="--lsx-ar-d: {{ ar_desktop }}; --lsx-ar-m: {{ ar_mobile }};"
+  role="region"
+  aria-roledescription="carousel"
+  aria-label="{{ section.settings.label | escape }}"
+>
+  <div class="lsx-banners__stage">
+    <ul class="lsx-banners__track" data-track role="list">
+      {%- for block in section.blocks -%}
+        {%- liquid
+          assign desktop = block.settings.image_desktop
+          assign mobile = block.settings.image_mobile | default: desktop
+          assign alt = block.settings.alt | default: desktop.alt
+          assign loading = 'lazy'
+          assign priority = 'auto'
+          if forloop.first
+            assign loading = 'eager'
+            assign priority = 'high'
+          endif
+        -%}
+        <li
+          class="lsx-banners__slide"
+          role="group"
+          aria-roledescription="slide"
+          aria-label="{{ forloop.index }} / {{ forloop.length }}"
+          {{ block.shopify_attributes }}
+        >
+          {%- if block.settings.link != blank -%}
+            <a class="lsx-banners__link" href="{{ block.settings.link }}">
+          {%- endif -%}
+
+          {%- if desktop != blank -%}
+            <picture>
+              <source
+                media="(max-width: 749px)"
+                srcset="{{ mobile | image_url: width: 750 }} 750w, {{ mobile | image_url: width: 1080 }} 1080w"
+                sizes="100vw"
+                width="{{ mobile.width }}"
+                height="{{ mobile.height }}"
+              >
+              {{
+                desktop
+                | image_url: width: 1920
+                | image_tag:
+                  widths: '750, 1100, 1500, 1920',
+                  sizes: '100vw',
+                  loading: loading,
+                  fetchpriority: priority,
+                  alt: alt,
+                  class: 'lsx-banners__img'
+              }}
+            </picture>
+          {%- else -%}
+            {{ 'hero-apparel-1' | placeholder_svg_tag: 'lsx-banners__img' }}
+          {%- endif -%}
+
+          {%- if block.settings.link != blank -%}
+            </a>
+          {%- endif -%}
+        </li>
+      {%- endfor -%}
+    </ul>
+
+    {%- if section.blocks.size > 1 -%}
+      <button type="button" class="lsx-banners__arrow lsx-banners__arrow--prev" data-prev aria-label="Предишен банер">
+        <svg viewBox="0 0 16 32" aria-hidden="true" focusable="false"><polyline points="14,2 2,16 14,30" /></svg>
+      </button>
+      <button type="button" class="lsx-banners__arrow lsx-banners__arrow--next" data-next aria-label="Следващ банер">
+        <svg viewBox="0 0 16 32" aria-hidden="true" focusable="false"><polyline points="2,2 14,16 2,30" /></svg>
+      </button>
+    {%- endif -%}
+  </div>
+
+  {%- if section.blocks.size > 1 -%}
+    <div class="lsx-banners__controls">
+      {%- for block in section.blocks -%}
+        <button
+          type="button"
+          class="lsx-banners__dot"
+          data-dot="{{ forloop.index0 }}"
+          aria-label="Банер {{ forloop.index }}"
+          aria-current="{% if forloop.first %}true{% else %}false{% endif %}"
+        ></button>
+      {%- endfor -%}
+    </div>
+  {%- endif -%}
+</div>
+
+{% stylesheet %}
+  .lsx-banners__stage {
+    position: relative;
+  }
+
+  .lsx-banners__track {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    aspect-ratio: var(--lsx-ar-d);
+    background: #12040a;
+  }
+
+  .lsx-banners__track::-webkit-scrollbar {
+    display: none;
+  }
+
+  @media (max-width: 749px) {
+    .lsx-banners__track {
+      aspect-ratio: var(--lsx-ar-m);
+    }
+  }
+
+  .lsx-banners__slide {
+    flex: 0 0 100%;
+    scroll-snap-align: start;
+  }
+
+  .lsx-banners__link,
+  .lsx-banners__slide picture {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .lsx-banners__link:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: -6px;
+  }
+
+  /* Banners carry baked-in text, so they are never cropped. */
+  .lsx-banners__img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  /* Thin arrows on the image, desktop only; phones swipe. */
+  .lsx-banners__arrow {
+    position: absolute;
+    top: 50%;
+    z-index: 2;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 64px;
+    height: 112px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: #fff;
+    cursor: pointer;
+    opacity: 0.7;
+    transform: translateY(-50%);
+    filter: drop-shadow(0 1px 3px rgb(0 0 0 / 0.5));
+    transition: opacity 0.3s ease;
+  }
+
+  .lsx-banners__arrow--prev {
+    left: clamp(4px, 1.5vw, 24px);
+  }
+
+  .lsx-banners__arrow--next {
+    right: clamp(4px, 1.5vw, 24px);
+  }
+
+  .lsx-banners__arrow svg {
+    width: 18px;
+    height: 36px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.25;
+  }
+
+  .lsx-banners:hover .lsx-banners__arrow {
+    opacity: 0.9;
+  }
+
+  .lsx-banners__arrow:hover {
+    opacity: 1;
+  }
+
+  .lsx-banners__arrow:focus-visible {
+    opacity: 1;
+    outline: 2px solid #fff;
+    outline-offset: -8px;
+  }
+
+  @media (min-width: 750px) {
+    .lsx-banners__arrow {
+      display: flex;
+    }
+  }
+
+  /* Thin lines under the banner. */
+  .lsx-banners__controls {
+    display: flex;
+    justify-content: center;
+    gap: 4px;
+    padding: 10px 16px 0;
+  }
+
+  .lsx-banners__dot {
+    position: relative;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+  }
+
+  .lsx-banners__dot::before {
+    content: '';
+    position: absolute;
+    left: 6px;
+    right: 6px;
+    top: 15px;
+    height: 1px;
+    background: rgb(0 0 0 / 0.25);
+    transition: background-color 0.3s ease, height 0.3s ease;
+  }
+
+  .lsx-banners__dot[aria-current='true']::before {
+    height: 2px;
+    background: #000;
+  }
+
+  .lsx-banners__dot:focus-visible {
+    outline: 2px solid #861734;
+    outline-offset: 2px;
+  }
+{% endstylesheet %}
+
+{% javascript %}
+  (() => {
+    const init = (root) => {
+      if (root.dataset.lsxReady) return;
+      root.dataset.lsxReady = 'true';
+
+      const track = root.querySelector('[data-track]');
+      const slides = Array.from(track.children);
+      const dots = Array.from(root.querySelectorAll('[data-dot]'));
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const autoplay = !reduceMotion && root.dataset.autoplay === 'true' && slides.length > 1;
+      const interval = Number(root.dataset.interval) || 6000;
+      let index = 0;
+      let timer = null;
+
+      const go = (target) => {
+        index = (target + slides.length) % slides.length;
+        track.scrollTo({ left: index * track.clientWidth, behavior: reduceMotion ? 'auto' : 'smooth' });
+      };
+
+      const sync = () => {
+        index = Math.round(track.scrollLeft / track.clientWidth);
+        dots.forEach((dot, n) => dot.setAttribute('aria-current', n === index ? 'true' : 'false'));
+      };
+
+      const stop = () => {
+        clearInterval(timer);
+        timer = null;
+      };
+
+      // Rotation keeps going; any manual change just restarts the countdown.
+      const start = () => {
+        stop();
+        if (autoplay) timer = setInterval(() => go(index + 1), interval);
+      };
+
+      root.querySelector('[data-prev]')?.addEventListener('click', () => {
+        go(index - 1);
+        start();
+      });
+      root.querySelector('[data-next]')?.addEventListener('click', () => {
+        go(index + 1);
+        start();
+      });
+      dots.forEach((dot, n) => dot.addEventListener('click', () => {
+        go(n);
+        start();
+      }));
+
+      track.addEventListener('scroll', () => window.requestAnimationFrame(sync), { passive: true });
+      track.addEventListener('pointerdown', start, { passive: true });
+
+      // Keyboard users can stop the rotation by moving focus into the carousel.
+      root.addEventListener('focusin', (event) => {
+        if (event.target.matches(':focus-visible')) stop();
+      });
+      root.addEventListener('focusout', (event) => {
+        if (!root.contains(event.relatedTarget)) start();
+      });
+
+      start();
+    };
+
+    const boot = () => document.querySelectorAll('[data-lsx-banners]').forEach(init);
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', boot);
+    } else {
+      boot();
+    }
+    document.addEventListener('shopify:section:load', boot);
+  })();
+{% endjavascript %}
+
+{% schema %}
+{
+  "name": "Lussissimi: банери",
+  "settings": [
+    {
+      "type": "text",
+      "id": "label",
+      "label": "Име за екранни четци",
+      "default": "Банери"
+    },
+    {
+      "type": "checkbox",
+      "id": "autoplay",
+      "label": "Автоматично въртене",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "interval",
+      "label": "Секунди на банер",
+      "min": 3,
+      "max": 10,
+      "step": 1,
+      "default": 6
+    }
+  ],
+  "blocks": [
+    {
+      "type": "banner",
+      "name": "Банер",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image_desktop",
+          "label": "Снимка за десктоп",
+          "info": "16:9, 1920 × 1080 px"
+        },
+        {
+          "type": "image_picker",
+          "id": "image_mobile",
+          "label": "Снимка за мобилен",
+          "info": "1:1, 1080 × 1080 px. Ако е празно, се показва снимката за десктоп"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Линк"
+        },
+        {
+          "type": "text",
+          "id": "alt",
+          "label": "Описание на банера",
+          "info": "За екранни четци и търсачки, например текста от банера"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 10,
+  "presets": [
+    {
+      "name": "Lussissimi: банери",
+      "blocks": [
+        { "type": "banner" },
+        { "type": "banner" }
+      ]
+    }
+  ]
+}
+{% endschema %}

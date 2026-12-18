@@ -1,0 +1,45 @@
+/*
+  Lussissimi: modern refinements on top of the theme settings (December 2026).
+  Colours stay within the brand book: burgundy #861734, black and white.
+*/
+
+/* Menu, buttons and the announcement bar: small capitals with wide tracking. */
+.menu-list__link,
+.menu-drawer__menu-item {
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.button-custom,
+.button,
+.button-secondary {
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.announcement-bar__slide {
+  font-size: 0.6875rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+/* Trust row: line icons in burgundy without the grey disc.
+   !important because the icon block writes its own disc styles. */
+[id$='__trust_bb'] .icon-block__media {
+  background: transparent !important;
+  padding: 0 !important;
+  color: #861734;
+}
+
+/* Product cards: quieter titles, price in medium weight. */
+product-card [class*='__ptitle'] {
+  font-size: 0.875rem;
+  letter-spacing: 0.02em;
+}
+
+product-card .price {
+  font-weight: 500;
+}

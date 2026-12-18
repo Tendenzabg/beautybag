@@ -1,0 +1,284 @@
+{%- comment -%}
+  Lussissimi: FAQ in two columns (December 2026).
+  Heading and contacts on the left, questions on the right; stacked on phones.
+  Outputs FAQPage structured data from the same blocks.
+{%- endcomment -%}
+
+<div class="lsx-faq">
+  <div class="lsx-faq__inner">
+    <div class="lsx-faq__head">
+      {%- if section.settings.heading != blank -%}
+        <h2 class="lsx-faq__title">{{ section.settings.heading | escape }}</h2>
+      {%- endif -%}
+    </div>
+
+    <div class="lsx-faq__list">
+      {%- for block in section.blocks -%}
+        <details class="lsx-faq__item" {{ block.shopify_attributes }}>
+          <summary class="lsx-faq__question">
+            <span>{{ block.settings.question | escape }}</span>
+            <span class="lsx-faq__icon" aria-hidden="true"></span>
+          </summary>
+          <div class="lsx-faq__answer">{{ block.settings.answer }}</div>
+        </details>
+      {%- endfor -%}
+    </div>
+
+    {%- if section.settings.contact != blank -%}
+      <div class="lsx-faq__aside">
+        <div class="lsx-faq__contact">{{ section.settings.contact }}</div>
+        {%- if section.settings.button_label != blank and section.settings.button_link != blank -%}
+          <a class="lsx-faq__button" href="{{ section.settings.button_link }}">
+            {{- section.settings.button_label | escape -}}
+          </a>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+  </div>
+</div>
+
+{%- if section.blocks.size > 0 -%}
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {%- for block in section.blocks -%}
+          {
+            "@type": "Question",
+            "name": {{ block.settings.question | json }},
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": {{ block.settings.answer | strip_html | strip | json }}
+            }
+          }{% unless forloop.last %},{% endunless %}
+        {%- endfor -%}
+      ]
+    }
+  </script>
+{%- endif -%}
+
+{% stylesheet %}
+  .lsx-faq {
+    padding-block: clamp(64px, 9vw, 120px);
+    background: #fff;
+    color: #000;
+  }
+
+  .lsx-faq__inner {
+    display: grid;
+    grid-template-areas: 'head' 'list' 'aside';
+    gap: 32px;
+    max-width: 1280px;
+    margin-inline: auto;
+    padding-inline: clamp(20px, 4vw, 56px);
+  }
+
+  .lsx-faq__head {
+    grid-area: head;
+  }
+
+  .lsx-faq__list {
+    grid-area: list;
+    border-top: 1px solid rgb(0 0 0 / 0.15);
+  }
+
+  .lsx-faq__aside {
+    grid-area: aside;
+  }
+
+  .lsx-faq__title {
+    margin: 0;
+    font-family: var(--font-heading--family, 'Playfair Display', Georgia, serif);
+    font-weight: 400;
+    font-size: clamp(24px, 2.4vw, 30px);
+    line-height: 1.3;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  .lsx-faq__item {
+    border-bottom: 1px solid rgb(0 0 0 / 0.15);
+  }
+
+  .lsx-faq__question {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 22px 0;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.45;
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .lsx-faq__question::-webkit-details-marker {
+    display: none;
+  }
+
+  .lsx-faq__question:focus-visible {
+    outline: 2px solid #861734;
+    outline-offset: 4px;
+  }
+
+  /* Thin plus that turns into a minus when open. */
+  .lsx-faq__icon {
+    position: relative;
+    flex: none;
+    width: 14px;
+    height: 14px;
+  }
+
+  .lsx-faq__icon::before,
+  .lsx-faq__icon::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 50%;
+    height: 1px;
+    background: currentColor;
+    transition: transform 0.3s ease;
+  }
+
+  .lsx-faq__icon::after {
+    transform: rotate(90deg);
+  }
+
+  .lsx-faq__item[open] .lsx-faq__icon::after {
+    transform: rotate(0deg);
+  }
+
+  .lsx-faq__item[open] .lsx-faq__question {
+    color: #861734;
+  }
+
+  .lsx-faq__answer {
+    max-width: 62ch;
+    padding: 0 38px 24px 0;
+    font-size: 15px;
+    line-height: 1.75;
+    color: rgb(0 0 0 / 0.75);
+  }
+
+  .lsx-faq__answer p {
+    margin: 0 0 0.75em;
+  }
+
+  .lsx-faq__answer p:last-child {
+    margin-bottom: 0;
+  }
+
+  .lsx-faq__contact {
+    max-width: 26em;
+    font-size: 15px;
+    line-height: 1.75;
+    color: rgb(0 0 0 / 0.75);
+  }
+
+  .lsx-faq__contact p {
+    margin: 0;
+  }
+
+  .lsx-faq__contact a {
+    color: #861734;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    white-space: nowrap;
+  }
+
+  .lsx-faq__button {
+    display: inline-flex;
+    align-items: center;
+    min-height: 48px;
+    margin-top: 24px;
+    padding: 0 32px;
+    border: 1px solid #000;
+    color: #000;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+
+  .lsx-faq__button:hover {
+    background: #000;
+    color: #fff;
+  }
+
+  .lsx-faq__button:focus-visible {
+    outline: 2px solid #861734;
+    outline-offset: 3px;
+  }
+
+  @media (min-width: 990px) {
+    .lsx-faq__inner {
+      grid-template-columns: 5fr 7fr;
+      grid-template-rows: auto 1fr;
+      grid-template-areas: 'head list' 'aside list';
+      column-gap: clamp(48px, 7vw, 120px);
+      row-gap: 28px;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Lussissimi: въпроси",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Заглавие",
+      "default": "Често задавани въпроси"
+    },
+    {
+      "type": "richtext",
+      "id": "contact",
+      "label": "Текст за контакт"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Текст на бутона",
+      "default": "Свържете се с нас"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Линк на бутона"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "question",
+      "name": "Въпрос",
+      "settings": [
+        {
+          "type": "text",
+          "id": "question",
+          "label": "Въпрос"
+        },
+        {
+          "type": "richtext",
+          "id": "answer",
+          "label": "Отговор"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Lussissimi: въпроси",
+      "blocks": [
+        { "type": "question" },
+        { "type": "question" }
+      ]
+    }
+  ]
+}
+{% endschema %}

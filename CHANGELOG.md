@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.47 — 2026-12-18
+- Snapshot del tema live «Lussissimi редизайн (чернова от v1.42)» (214012166489), copiato in Shopify come «БАКЪП live v1.47 – 18.12.2026» (214244688217). Tutti i file del tema coincidono (md5) con la copia Shopify.
+- Rispetto a v1.46: nuove sezioni `lussissimi-banners`, `lussissimi-categories`, `lussissimi-story`, `lussissimi-faq` e `assets/lussissimi-theme.css`; home (`templates/index.json`), header/footer group e `settings_data.json` del redesign (logo, font Montserrat/Playfair, angoli a 0); Clarity zv26k8m35s in `layout/theme.liquid`.
+- Nessuna modifica al codice: solo backup. Theme Check non disponibile.
+
 ## v1.46 — 2026-12-16
 - Icona ☰ del menu mobile sempre NERA, anche sopra l'hero della home con header trasparente (`snippets/header-drawer.liquid`, `.menu-drawer-container .header__icon--summary { color: #000000 }`). Le altre icone dell'header restano bianche sopra l'hero.
 - Theme Check non disponibile.
