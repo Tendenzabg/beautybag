@@ -1,5 +1,9 @@
 # Changelog
 
+## v1.49 — 2026-12-19
+- Snapshot del live dopo la modifica delle 01:05 (ora di Sofia): la fascia «Безплатна доставка за всички поръчки до 31.12» con conto alla rovescia compare in TUTTE le collezioni (`promo_ship_collections` vuoto in `config/settings_data.json`). Pubblicato e verificato sul sito (all, aromati, beauty-zone, anti-age, detski-parfyumi).
+- File identici (md5) al tema Shopify 214012166489. Theme Check non disponibile.
+
 ## v1.48 — 2026-12-18
 - Promozione temporanea «spedizione gratuita su tutto fino al 31.12» sul tema live «Lussissimi редизайн» (214012166489), pubblicata col via dell'utente.
 - Nuovo `snippets/promo-free-shipping.liquid` (param `place`: product / collection / cart), con conto alla rovescia sulla collezione e auto-spegnimento dopo la data di fine (Liquid + JS, fuso +02:00).
