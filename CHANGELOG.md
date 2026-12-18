@@ -7,6 +7,7 @@
 - Pagina prodotto: blocco custom-liquid `bb_promo_ship` subito dopo `group_icgrde` (sotto il prezzo) in `templates/product.json` e `templates/product.cosmetics.json`.
 - Collezione: render dello snippet in cima a `sections/main-collection.liquid` (solo per gli handle impostati).
 - Carrello: `snippets/free-shipping-bar.liquid` mostra il messaggio promo al posto della barra «Добавете още X €» finché la promo è attiva.
+- Stesso giorno (23:05), su richiesta dell'utente: fascia in TUTTE le collezioni (`promo_ship_collections` vuoto in `config/settings_data.json`).
 - File identici (md5) al tema Shopify dopo la pubblicazione. Theme Check non disponibile.
 
 ## v1.47 — 2026-12-18
