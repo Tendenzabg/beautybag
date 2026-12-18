@@ -1,0 +1,124 @@
+{% doc %}
+  Temporary free-shipping promo message (badge on product page, banner on collections, message in cart).
+  Controlled by theme settings in Cart > "Промоция: безплатна доставка":
+  promo_ship_enabled, promo_ship_end (YYYY-MM-DD, last day included), promo_ship_text_bg, promo_ship_text_en,
+  promo_ship_collections (comma-separated collection handles, empty = all).
+  Hidden automatically after the end date (server date + client-side check).
+
+  @param {string} place - 'product', 'collection' or 'cart'
+{% enddoc %}
+{%- liquid
+  assign promo_active = false
+  if settings.promo_ship_enabled
+    assign promo_today = 'now' | date: '%Y%m%d' | plus: 0
+    assign promo_end = settings.promo_ship_end | strip | remove: '-' | plus: 0
+    if promo_end == 0 or promo_today <= promo_end
+      assign promo_active = true
+    endif
+  endif
+
+  if promo_active and place == 'collection'
+    assign promo_handles = settings.promo_ship_collections | remove: ' ' | split: ','
+    if settings.promo_ship_collections != blank
+      unless promo_handles contains collection.handle
+        assign promo_active = false
+      endunless
+    endif
+  endif
+
+  if request.locale.iso_code == 'en'
+    assign promo_text = settings.promo_ship_text_en | default: settings.promo_ship_text_bg
+    assign promo_days_one = 'Last day!'
+    assign promo_days_many = 'days left'
+  else
+    assign promo_text = settings.promo_ship_text_bg
+    assign promo_days_one = 'Последен ден!'
+    assign promo_days_many = 'дни остават'
+  endif
+-%}
+{%- if promo_active and promo_text != blank -%}
+  <div
+    class="promo-ship promo-ship--{{ place }}"
+    data-promo-end="{{ settings.promo_ship_end | strip }}"
+    data-one="{{ promo_days_one | escape }}"
+    data-many="{{ promo_days_many | escape }}"
+  >
+    <p class="promo-ship__inner">
+      <svg class="promo-ship__icon" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M1 4h13v12H1z"/><path d="M14 8h4.5L22 11.5V16h-8"/><circle cx="5.5" cy="18" r="2"/><circle cx="17.5" cy="18" r="2"/></svg>
+      <span class="promo-ship__text">{{ promo_text | escape }}</span>
+      {%- if place == 'collection' -%}
+        <span class="promo-ship__countdown" hidden></span>
+      {%- endif -%}
+    </p>
+  </div>
+  <script>
+    (function () {
+      var els = document.querySelectorAll('.promo-ship[data-promo-end]');
+      els.forEach(function (el) {
+        var end = el.getAttribute('data-promo-end');
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(end)) return;
+        var endTime = new Date(end + 'T23:59:59+02:00').getTime();
+        var left = endTime - Date.now();
+        if (left < 0) { el.hidden = true; return; }
+        var cd = el.querySelector('.promo-ship__countdown');
+        if (!cd) return;
+        var days = Math.ceil(left / 86400000);
+        cd.textContent = days <= 1 ? el.getAttribute('data-one') : days + ' ' + el.getAttribute('data-many');
+        cd.hidden = false;
+      });
+    })();
+  </script>
+{%- endif -%}
+
+<style>
+  .promo-ship[hidden] {
+    display: none;
+  }
+
+  .promo-ship__inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 10px;
+    margin: 0;
+    font-weight: 600;
+    line-height: 1.35;
+  }
+
+  .promo-ship__icon {
+    flex: none;
+  }
+
+  .promo-ship--product .promo-ship__inner,
+  .promo-ship--cart .promo-ship__inner {
+    padding: 10px 14px;
+    font-size: 0.9rem;
+    color: var(--color-foreground);
+    background-color: rgb(var(--color-foreground-rgb) / 0.05);
+    border-inline-start: 3px solid var(--color-primary-button-background);
+  }
+
+  .promo-ship--cart {
+    margin-block-end: var(--margin-lg, 16px);
+  }
+
+  .promo-ship--collection {
+    margin-block: 0 16px;
+  }
+
+  .promo-ship--collection .promo-ship__inner {
+    justify-content: center;
+    text-align: center;
+    padding: 14px 18px;
+    font-size: 1rem;
+    color: var(--color-primary-button-text);
+    background-color: var(--color-primary-button-background);
+  }
+
+  .promo-ship__countdown {
+    padding: 2px 10px;
+    font-size: 0.85em;
+    font-weight: 600;
+    border: 1px solid currentColor;
+  }
+</style>

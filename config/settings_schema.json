@@ -1581,6 +1581,43 @@
         "visible_if": "{{ settings.free_shipping_bar_enabled }}"
       },
       {
+        "type": "header",
+        "content": "Промоция: безплатна доставка"
+      },
+      {
+        "type": "checkbox",
+        "id": "promo_ship_enabled",
+        "label": "Показвай промоцията за безплатна доставка",
+        "info": "Значка под цената, банер в колекцията и съобщение в количката. Изключете след края на промоцията.",
+        "default": false
+      },
+      {
+        "type": "text",
+        "id": "promo_ship_end",
+        "label": "Последен ден на промоцията (ГГГГ-ММ-ДД)",
+        "info": "След тази дата съобщенията се скриват автоматично.",
+        "default": "2026-12-31"
+      },
+      {
+        "type": "text",
+        "id": "promo_ship_text_bg",
+        "label": "Текст (BG)",
+        "default": "Безплатна доставка за всички поръчки до 31.12"
+      },
+      {
+        "type": "text",
+        "id": "promo_ship_text_en",
+        "label": "Текст (EN)",
+        "default": "Free shipping on all orders until 31.12"
+      },
+      {
+        "type": "text",
+        "id": "promo_ship_collections",
+        "label": "Колекции с банер (handle, разделени със запетая)",
+        "info": "Празно = всички колекции.",
+        "default": "aromati"
+      },
+      {
         "type": "checkbox",
         "id": "show_add_discount_code",
         "label": "t:settings.add_discount_code",

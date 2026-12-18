@@ -8,6 +8,19 @@
   @example
   {% render 'free-shipping-bar' %}
 {% enddoc %}
+{%- liquid
+  assign promo_ship_on = false
+  if settings.promo_ship_enabled and cart.empty? == false
+    assign promo_ship_today = 'now' | date: '%Y%m%d' | plus: 0
+    assign promo_ship_end = settings.promo_ship_end | strip | remove: '-' | plus: 0
+    if promo_ship_end == 0 or promo_ship_today <= promo_ship_end
+      assign promo_ship_on = true
+    endif
+  endif
+-%}
+{%- if promo_ship_on -%}
+  {% render 'promo-free-shipping', place: 'cart' %}
+{%- else -%}
 
 {%- liquid
   assign show_bar = false
@@ -51,6 +64,8 @@
       <span class="free-shipping-bar__fill"></span>
     </div>
   </div>
+{%- endif -%}
+
 {%- endif -%}
 
 {% stylesheet %}

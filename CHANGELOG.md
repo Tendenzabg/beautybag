@@ -1,5 +1,14 @@
 # Changelog
 
+## v1.48 — 2026-12-18
+- Promozione temporanea «spedizione gratuita su tutto fino al 31.12» sul tema live «Lussissimi редизайн» (214012166489), pubblicata col via dell'utente.
+- Nuovo `snippets/promo-free-shipping.liquid` (param `place`: product / collection / cart), con conto alla rovescia sulla collezione e auto-spegnimento dopo la data di fine (Liquid + JS, fuso +02:00).
+- Nuove impostazioni tema in Carrello › «Промоция: безплатна доставка» (`config/settings_schema.json`): `promo_ship_enabled`, `promo_ship_end` (2026-12-31), `promo_ship_text_bg`, `promo_ship_text_en`, `promo_ship_collections` («aromati»). Valori attivi in `config/settings_data.json`.
+- Pagina prodotto: blocco custom-liquid `bb_promo_ship` subito dopo `group_icgrde` (sotto il prezzo) in `templates/product.json` e `templates/product.cosmetics.json`.
+- Collezione: render dello snippet in cima a `sections/main-collection.liquid` (solo per gli handle impostati).
+- Carrello: `snippets/free-shipping-bar.liquid` mostra il messaggio promo al posto della barra «Добавете още X €» finché la promo è attiva.
+- File identici (md5) al tema Shopify dopo la pubblicazione. Theme Check non disponibile.
+
 ## v1.47 — 2026-12-18
 - Snapshot del tema live «Lussissimi редизайн (чернова от v1.42)» (214012166489), copiato in Shopify come «БАКЪП live v1.47 – 18.12.2026» (214244688217). Tutti i file del tema coincidono (md5) con la copia Shopify.
 - Rispetto a v1.46: nuove sezioni `lussissimi-banners`, `lussissimi-categories`, `lussissimi-story`, `lussissimi-faq` e `assets/lussissimi-theme.css`; home (`templates/index.json`), header/footer group e `settings_data.json` del redesign (logo, font Montserrat/Playfair, angoli a 0); Clarity zv26k8m35s in `layout/theme.liquid`.

@@ -800,10 +800,19 @@
                 "custom_liquid": "{%- assign bb_ts = product.metafields.custom.tech_sheet.value -%}{%- if bb_ts != blank -%}<p><a href=\"{{ bb_ts.url }}\" target=\"_blank\" rel=\"noopener\" class=\"button button-secondary\">{%- if request.locale.iso_code == 'en' -%}Download the technical sheet (PDF){%- else -%}Изтегли техническата карта (PDF){%- endif -%}</a></p>{%- endif -%}"
               },
               "blocks": {}
+            },
+            "bb_promo_ship": {
+              "type": "custom-liquid",
+              "name": "Промо безплатна доставка",
+              "settings": {
+                "custom_liquid": "{% render 'promo-free-shipping', place: 'product' %}"
+              },
+              "blocks": {}
             }
           },
           "block_order": [
             "group_icgrde",
+            "bb_promo_ship",
             "bb_format",
             "divider_VJhene",
             "variant_picker_R3rGDr",
